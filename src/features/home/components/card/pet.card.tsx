@@ -53,7 +53,7 @@ export const PetCard = ({pet}: {pet: Pet}) => {
           </div>
         </div>
 
-        <Badge color={badgeColor} variant="health">
+        <Badge color={badgeColor}>
           <Icon className="size-4" />
           {label}
         </Badge>

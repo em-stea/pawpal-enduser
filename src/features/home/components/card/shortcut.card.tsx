@@ -27,7 +27,7 @@ export const ShortcutCard = ({data}: {data: ShortcutCardData}) => {
         >
           {badgeCount && (
             <div className="absolute -top-2 -right-5 z-10">
-              <Badge className="rounded-full" color="dangerSolid" variant="bolder">
+              <Badge className="rounded-full" color="dangerSolid">
                 {badgeCount}
               </Badge>
             </div>
@@ -35,11 +35,7 @@ export const ShortcutCard = ({data}: {data: ShortcutCardData}) => {
 
           <Icon className={icon.color} />
         </div>
-        {data.tag && (
-          <Badge color={badgeColor[data.tag]} variant="bolder">
-            {tag}
-          </Badge>
-        )}
+        {data.tag && <Badge color={badgeColor[data.tag]}>{tag}</Badge>}
       </CardHeader>
       <CardContent>
         <Heading variant="subtitle.4">{title}</Heading>

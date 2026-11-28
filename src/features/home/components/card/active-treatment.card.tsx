@@ -21,9 +21,7 @@ export function ActiveTreatmentCard({
     <Card variant="treatmentCard">
       <CardHeader>
         <CardTitle>Tratamiento activo</CardTitle>
-        <Badge color={genderBadge[gender]} variant="health">
-          {petName}
-        </Badge>
+        <Badge color={genderBadge[gender]}>{petName}</Badge>
       </CardHeader>
       <CardContent>
         <div className="flex items-center rounded-2xl bg-secondary-500/20 p-2.5">

@@ -1,16 +1,26 @@
+import {Icon} from "lucide-react";
+
 import {Card, CardHeader} from "@/shared/components/card/card";
 import {PetAvatar} from "@/shared/components/pet-avatar/pet-avatar";
 import {Heading} from "@/shared/components/heading/heading";
 import {Text} from "@/shared/components/text/text";
+import {Badge} from "@/shared/components/badge/badge";
+import {healthTag} from "@/shared/data/health-tag.data";
 
 import {MyPet} from "../../data/my-pets.data";
 
 export const PetDetail = ({pet}: {pet: MyPet}) => {
   const {name, breed, age, image, healthState, weight} = pet;
 
+  const {label, icon: Icon, badgeColor} = healthTag[healthState];
+
   return (
     <Card variant="mediaSummary">
       <CardHeader>
+        <Badge color={badgeColor}>
+          <Icon className="size-4" /> {label}
+        </Badge>
+
         <div className="relative h-full w-full overflow-hidden rounded-md">
           <PetAvatar isFullSize image={image} name={name} />
           <div
@@ -24,7 +34,9 @@ export const PetDetail = ({pet}: {pet: MyPet}) => {
           <div className="flex items-center gap-2.5 text-tertiary-500">
             <Text>{breed}</Text>
             <div className="h-1.5 w-1.5 rounded-full bg-tertiary-500" />
-            <Text>{age} años</Text>
+            <Text>
+              {age} {age > 1 ? "años" : "año"}
+            </Text>
           </div>
         </div>
         <div className="absolute right-6 bottom-7 flex flex-col items-center rounded-lg bg-tertiary-950/80 p-4">
