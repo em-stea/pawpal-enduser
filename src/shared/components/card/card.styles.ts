@@ -45,7 +45,7 @@ export const cardHeaderVariants = cva(
         patientActivity:
           "flex h-18 w-18 min-w-18 items-center justify-center overflow-hidden rounded-lg",
         dailyCompletion: "flex w-full flex-col items-center justify-center gap-0",
-        mediaSummary: "h-60 overflow-hidden rounded-md",
+        mediaSummary: "relative h-65 overflow-hidden rounded-md",
       },
     },
     defaultVariants: {

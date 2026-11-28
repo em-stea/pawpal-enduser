@@ -1,5 +1,3 @@
-import {Icon} from "lucide-react";
-
 import {Card, CardHeader} from "@/shared/components/card/card";
 import {PetAvatar} from "@/shared/components/pet-avatar/pet-avatar";
 import {Heading} from "@/shared/components/heading/heading";
@@ -17,7 +15,7 @@ export const PetDetail = ({pet}: {pet: MyPet}) => {
   return (
     <Card variant="mediaSummary">
       <CardHeader>
-        <Badge color={badgeColor}>
+        <Badge className="absolute top-3 left-3 z-1 bg-tertiary-950/80" color={badgeColor}>
           <Icon className="size-4" /> {label}
         </Badge>
 
@@ -29,7 +27,7 @@ export const PetDetail = ({pet}: {pet: MyPet}) => {
           />
         </div>
 
-        <div className="absolute bottom-7 flex flex-col gap-1 px-4">
+        <div className="absolute bottom-3 left-4 flex flex-col gap-1">
           <Heading variant="subtitle.2">{name}</Heading>
           <div className="flex items-center gap-2.5 text-tertiary-500">
             <Text>{breed}</Text>
@@ -39,7 +37,7 @@ export const PetDetail = ({pet}: {pet: MyPet}) => {
             </Text>
           </div>
         </div>
-        <div className="absolute right-6 bottom-7 flex flex-col items-center rounded-lg bg-tertiary-950/80 p-4">
+        <div className="absolute right-3 bottom-3 flex flex-col items-center rounded-lg bg-tertiary-950/80 p-4">
           <Text variant="caption.2"> PESO ACT.</Text>
           <Text className="text-secondary-500">
             <span className="text-8 font-bold">{weight}</span> kg
