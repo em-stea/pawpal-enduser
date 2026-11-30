@@ -57,14 +57,14 @@ export const PetDetail = ({pet}: {pet: Pet}) => {
       </CardHeader>
 
       <div className="grid grid-cols-3 gap-3 pb-4">
+        <InfoTile color="secondary" icon={genderIcon} label="Gender" value={gender} />
         <InfoTile
-          icon={genderIcon}
-          iconClassName="bg-secondary-950 text-secondary-500"
-          label="Gender"
-          value={gender}
+          color="neutral"
+          icon={FaceSlightlySmiling}
+          label="Personality"
+          value={personality}
         />
-        <InfoTile icon={FaceSlightlySmiling} label="Personality" value={personality} />
-        <InfoTile icon={Activity} label="Temperament" value={temperament} />
+        <InfoTile color="primary" icon={Activity} label="Temperament" value={temperament} />
       </div>
     </Card>
   );
