@@ -1,7 +1,7 @@
 import {HeaderSection} from "@/features/mis-mascotas/components/header-section/header-section";
 import {PetsSection} from "@/features/mis-mascotas/components/pets-section/pets-section";
-import {MY_PETS_DATA} from "@/features/mis-mascotas/data/my-pets.data";
 import {Container} from "@/shared/components/container/container";
+import {PETS_DATA} from "@/shared/data/pets.data";
 
 export default function MisMascotasPage() {
   return (
@@ -10,7 +10,7 @@ export default function MisMascotasPage() {
         <HeaderSection />
       </Container>
 
-      <PetsSection pets={MY_PETS_DATA} />
+      <PetsSection pets={PETS_DATA} />
     </>
   );
 }

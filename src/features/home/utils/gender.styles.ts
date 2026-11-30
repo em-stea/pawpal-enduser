@@ -1,4 +1,4 @@
-import type {PetGender} from "../types/pet.types";
+import type {PetGender} from "../../../shared/types/pet.types";
 import type {BadgeVariantProps} from "@/shared/components/badge/badge.styles";
 
 export const genderBar: Record<PetGender, string> = {

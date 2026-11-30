@@ -1,16 +1,27 @@
-import {Card, CardHeader} from "@/shared/components/card/card";
-import {PetAvatar} from "@/shared/components/pet-avatar/pet-avatar";
-import {Heading} from "@/shared/components/heading/heading";
-import {Text} from "@/shared/components/text/text";
+import {Activity, FaceSlightlySmiling, LucideIcon, Mars, Venus} from "lucide-react";
+
 import {Badge} from "@/shared/components/badge/badge";
+import {Card, CardHeader} from "@/shared/components/card/card";
+import {Heading} from "@/shared/components/heading/heading";
+import {PetAvatar} from "@/shared/components/pet-avatar/pet-avatar";
+import {Text} from "@/shared/components/text/text";
 import {healthTag} from "@/shared/data/health-tag.data";
 
-import {MyPet} from "../../data/my-pets.data";
+import {InfoTile} from "./info-tile";
 
-export const PetDetail = ({pet}: {pet: MyPet}) => {
-  const {name, breed, age, image, healthState, weight} = pet;
+import {Pet, PetGender} from "@/shared/types/pet.types";
+
+const GENDER_ICON: Record<PetGender, LucideIcon> = {
+  Hembra: Venus,
+  Macho: Mars,
+};
+
+export const PetDetail = ({pet}: {pet: Pet}) => {
+  const {name, breed, age, image, healthState, weight, gender, personality, temperament} = pet;
 
   const {label, icon: Icon, badgeColor} = healthTag[healthState];
+
+  const genderIcon = GENDER_ICON[gender];
 
   return (
     <Card variant="mediaSummary">
@@ -44,6 +55,17 @@ export const PetDetail = ({pet}: {pet: MyPet}) => {
           </Text>
         </div>
       </CardHeader>
+
+      <div className="grid grid-cols-3 gap-3 pb-4">
+        <InfoTile
+          icon={genderIcon}
+          iconClassName="bg-secondary-950 text-secondary-500"
+          label="Gender"
+          value={gender}
+        />
+        <InfoTile icon={FaceSlightlySmiling} label="Personality" value={personality} />
+        <InfoTile icon={Activity} label="Temperament" value={temperament} />
+      </div>
     </Card>
   );
 };

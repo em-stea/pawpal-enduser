@@ -2,7 +2,7 @@ import type {BadgeVariantProps} from "@/shared/components/badge/badge.styles";
 
 import {CheckCircle2, Clock, AlertTriangle, Pill, HelpCircle, LucideIcon} from "lucide-react";
 
-import {HealthState} from "../../features/home/types/pet.types";
+import {HealthState} from "../types/pet.types";
 
 interface HealthStyle {
   label: string;

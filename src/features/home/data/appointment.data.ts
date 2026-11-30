@@ -1,4 +1,4 @@
-import {Pet} from "../types/pet.types";
+import {Pet} from "../../../shared/types/pet.types";
 
 export type AppointmentData = Pick<Pet, "name" | "animalType" | "breed" | "age" | "image"> & {
   tutor: string;

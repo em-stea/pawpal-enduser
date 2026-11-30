@@ -1,6 +1,6 @@
 import {Pet} from "../types/pet.types";
 
-export const PETS_CAROUSEL_DATA: Pet[] = [
+export const PETS_DATA: Pet[] = [
   {
     id: 1,
     name: "Menta",

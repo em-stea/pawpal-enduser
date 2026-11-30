@@ -6,7 +6,8 @@ import {Text} from "@/shared/components/text/text";
 import {cn} from "@/shared/lib/tw-merge/utils";
 
 import {PetCard} from "../card/pet.card";
-import {Pet} from "../../types/pet.types";
+
+import {Pet} from "@/shared/types/pet.types";
 
 interface PetsCarouselProps {
   pets: Pet[];

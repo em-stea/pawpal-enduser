@@ -1,4 +1,4 @@
-import {Pet} from "../types/pet.types";
+import {Pet} from "../../../shared/types/pet.types";
 
 export type CurrentAppointmentData = Pick<
   Pet,

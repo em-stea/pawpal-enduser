@@ -1,4 +1,4 @@
-import type {PetGender} from "@/features/home/types/pet.types";
+import type {PetGender} from "@/shared/types/pet.types";
 
 import {AlarmClock, CalendarArrowRight, CircleCheck} from "lucide-react";
 

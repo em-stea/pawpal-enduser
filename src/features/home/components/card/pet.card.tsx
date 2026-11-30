@@ -1,6 +1,6 @@
 import {BadgeCheck} from "lucide-react";
 
-import {Pet} from "@/features/home/types/pet.types";
+import {Pet} from "@/shared/types/pet.types";
 import {genderBar} from "@/features/home/utils/gender.styles";
 import {Badge} from "@/shared/components/badge/badge";
 import {Card, CardFooter, CardHeader, CardTitle} from "@/shared/components/card/card";

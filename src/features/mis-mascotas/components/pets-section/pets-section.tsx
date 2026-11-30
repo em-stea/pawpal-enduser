@@ -4,12 +4,13 @@ import {useState} from "react";
 
 import {Container} from "@/shared/components/container/container";
 
-import {MyPet} from "../../data/my-pets.data";
 import {MyPetsCarousel} from "../carousel/my-pets.carousel";
 import {PetDetail} from "../pet-detail/pet-detail";
 
-export const PetsSection = ({pets}: {pets: MyPet[]}) => {
-  const [selectedPetId, setSelectedPetId] = useState<MyPet["id"]>(pets[0]?.id);
+import {Pet} from "@/shared/types/pet.types";
+
+export const PetsSection = ({pets}: {pets: Pet[]}) => {
+  const [selectedPetId, setSelectedPetId] = useState<Pet["id"]>(pets[0]?.id);
 
   const selectedPet = pets.find((pet) => pet.id === selectedPetId);
 

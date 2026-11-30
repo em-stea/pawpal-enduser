@@ -2,11 +2,11 @@ import {ActiveTreatmentCard} from "@/features/home/components/card/active-treatm
 import {OnCallServiceCard} from "@/features/home/components/card/on-call-service.card";
 import {PetsCarousel} from "@/features/home/components/carousel/pets.carousel";
 import {QuickActionModule} from "@/features/home/components/quick-action-module/quick-action-module";
-import {PETS_CAROUSEL_DATA} from "@/features/home/data/pet-carousel.data";
 import {SHORTCUT_TUTOR_DATA} from "@/features/home/data/shortcut-card-tutor.data";
 import {Container} from "@/shared/components/container/container";
 import {Heading} from "@/shared/components/heading/heading";
 import {Text} from "@/shared/components/text/text";
+import {PETS_DATA} from "@/shared/data/pets.data";
 
 const MOCK_NEAREST_CLINIC = {
   placeId: "mock-vet-24h",
@@ -27,7 +27,7 @@ export default function TutorPage() {
         <Text className="pt-1 pb-3 text-tertiary-400">Tus mascotas y cuidados al día</Text>
       </Container>
 
-      <PetsCarousel pets={PETS_CAROUSEL_DATA} />
+      <PetsCarousel pets={PETS_DATA} />
 
       <Container className="flex flex-col gap-10 pt-10">
         <OnCallServiceCard clinic={MOCK_NEAREST_CLINIC} />
