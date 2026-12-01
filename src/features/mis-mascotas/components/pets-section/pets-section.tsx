@@ -6,6 +6,7 @@ import {Container} from "@/shared/components/container/container";
 
 import {MyPetsCarousel} from "../carousel/my-pets.carousel";
 import {PetDetail} from "../pet-detail/pet-detail";
+import {HealthCard} from "../cards/health-card";
 
 import {Pet} from "@/shared/types/pet.types";
 
@@ -21,6 +22,7 @@ export const PetsSection = ({pets}: {pets: Pet[]}) => {
       {selectedPet && (
         <Container>
           <PetDetail pet={selectedPet} />
+          <HealthCard />
         </Container>
       )}
     </section>
