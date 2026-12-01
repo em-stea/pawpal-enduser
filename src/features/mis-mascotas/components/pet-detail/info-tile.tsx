@@ -18,7 +18,7 @@ interface InfoTileProps {
 }
 
 export const InfoTile = ({icon: Icon, label, value, color = "neutral"}: InfoTileProps) => (
-  <div className="flex min-w-0 flex-col items-center gap-3 rounded-lg bg-tertiary-900 p-4">
+  <div className="flex min-w-0 flex-col items-center gap-3 rounded-md bg-tertiary-900 p-4">
     <div
       className={`flex size-12 items-center justify-center rounded-md ${INFO_TILE_COLOR[color]}`}
     >

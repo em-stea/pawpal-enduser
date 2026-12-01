@@ -56,7 +56,7 @@ export const PetDetail = ({pet}: {pet: Pet}) => {
         </div>
       </CardHeader>
 
-      <div className="grid grid-cols-3 gap-3 pb-4">
+      <div className="grid grid-cols-3 gap-2.5">
         <InfoTile color="secondary" icon={genderIcon} label="Gender" value={gender} />
         <InfoTile
           color="neutral"
