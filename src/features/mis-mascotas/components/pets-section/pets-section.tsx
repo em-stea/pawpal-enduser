@@ -4,11 +4,12 @@ import {useParams, usePathname, useRouter} from "next/navigation";
 
 import {Container} from "@/shared/components/container/container";
 import {ROUTES} from "@/shared/lib/route";
-import {Pet} from "@/shared/types/pet.types";
 
 import {HealthCard} from "../cards/health-card";
 import {MyPetsCarousel} from "../carousel/my-pets.carousel";
 import {PetDetail} from "../pet-detail/pet-detail";
+
+import {Pet} from "@/shared/types/pet.types";
 
 export const PetsSection = ({pets}: {pets: Pet[]}) => {
   const params = useParams<{petId: string}>();
