@@ -1,19 +1,17 @@
 "use client";
 
-import dayjs from "dayjs";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
 
 import {Card, CardContent, CardHeader} from "@/shared/components/card/card";
 import {Tabs, TabsContent, TabsList, TabsTrigger} from "@/shared/components/tabs/tabs";
 import {ROUTES} from "@/shared/lib/route";
-
 import {Pet} from "@/shared/types/pet.types";
 
 export const HealthCard = ({petId}: {petId: Pet["id"]}) => {
   const pathname = usePathname();
   const value = pathname.endsWith("/historial") ? "historial" : "libreta";
-  const currentYear = dayjs().year();
+  const currentYear = new Date().getFullYear();
 
   return (
     <Card>
