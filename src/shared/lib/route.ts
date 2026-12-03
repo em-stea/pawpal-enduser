@@ -3,6 +3,9 @@ export const ROUTES = {
 
   // Tutor routes
   misMascotas: "/mis-mascotas",
+  libreta: (petId: number | string) => `/mis-mascotas/${String(petId)}`,
+  vacunas: (petId: number | string) => `/mis-mascotas/${String(petId)}/vacunas`,
+
   turnos: "/turnos",
   clinicas: "/clinicas",
   perfil: "/perfil",

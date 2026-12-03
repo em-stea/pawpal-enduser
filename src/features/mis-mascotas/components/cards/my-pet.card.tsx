@@ -6,10 +6,10 @@ import {healthTag} from "@/shared/data/health-tag.data";
 import {Button} from "@/shared/components/button/button";
 import {cn} from "@/shared/lib/tw-merge/utils";
 
-import {MyPet} from "../../data/my-pets.data";
+import {Pet} from "@/shared/types/pet.types";
 
 interface MyPetCardProps {
-  pet: MyPet;
+  pet: Pet;
   isSelected: boolean;
   onSelect: () => void;
 }

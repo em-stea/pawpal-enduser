@@ -1,13 +1,13 @@
 import {Carousel, CarouselContent, CarouselItem} from "@/shared/components/carousel/carousel";
 import {cn} from "@/shared/lib/tw-merge/utils";
+import {Pet} from "@/shared/types/pet.types";
 
 import {MyPetCard} from "../cards/my-pet.card";
-import {MyPet} from "../../data/my-pets.data";
 
 interface MyPetsCarouselProps {
-  pets: MyPet[];
-  selectedPetId: MyPet["id"];
-  onSelectPet: (petId: MyPet["id"]) => void;
+  pets: Pet[];
+  selectedPetId: Pet["id"];
+  onSelectPet: (petId: Pet["id"]) => void;
 }
 
 export const MyPetsCarousel = ({pets, selectedPetId, onSelectPet}: MyPetsCarouselProps) => {
