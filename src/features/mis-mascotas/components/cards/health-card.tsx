@@ -37,12 +37,8 @@ export const HealthCard = ({petId}: {petId: Pet["id"]}) => {
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent className="min-h-50rem border border-red-500" value="libreta">
-            Contenido de la libreta sanitaria
-          </TabsContent>
-          <TabsContent className="min-h-50rem border border-red-500" value="vacunas">
-            Contenido de vacunas
-          </TabsContent>
+          <TabsContent value="libreta">Contenido de la libreta sanitaria</TabsContent>
+          <TabsContent value="vacunas">Contenido de vacunas</TabsContent>
         </Tabs>
       </CardContent>
     </Card>

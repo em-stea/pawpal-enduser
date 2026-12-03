@@ -30,4 +30,4 @@ export const tabsTriggerVariants = cva([
   headingVariants({variant: "subtitle.1"}),
 ]);
 
-export const tabsContentVariants = cva("flex-1 py-8 text-sm outline-none");
+export const tabsContentVariants = cva("w-full py-8 text-sm outline-none");
