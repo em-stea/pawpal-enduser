@@ -18,10 +18,10 @@ export const PetsSection = ({pets}: {pets: Pet[]}) => {
 
   const selectedPetId = Number(params.petId);
   const selectedPet = pets.find((pet) => pet.id === selectedPetId);
-  const tab = pathname.endsWith("/vacunas") ? "vacunas" : "libreta";
+  const tab = pathname.endsWith("/historial") ? "historial" : "libreta";
 
   const handleSelectPet = (petId: Pet["id"]) => {
-    router.push(tab === "vacunas" ? ROUTES.vacunas(petId) : ROUTES.libreta(petId));
+    router.push(tab === "historial" ? ROUTES.historial(petId) : ROUTES.libreta(petId));
   };
 
   return (

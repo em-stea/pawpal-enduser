@@ -1,5 +1,6 @@
 "use client";
 
+import dayjs from "dayjs";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
 
@@ -11,7 +12,8 @@ import {Pet} from "@/shared/types/pet.types";
 
 export const HealthCard = ({petId}: {petId: Pet["id"]}) => {
   const pathname = usePathname();
-  const value = pathname.endsWith("/vacunas") ? "vacunas" : "libreta";
+  const value = pathname.endsWith("/historial") ? "historial" : "libreta";
+  const currentYear = dayjs().year();
 
   return (
     <Card>
@@ -25,20 +27,20 @@ export const HealthCard = ({petId}: {petId: Pet["id"]}) => {
               render={<Link href={ROUTES.libreta(petId)} />}
               value="libreta"
             >
-              Libreta
+              Ciclo {currentYear} (Vigente)
             </TabsTrigger>
             <TabsTrigger
               className="data-active:text-secondary-500"
               nativeButton={false}
-              render={<Link href={ROUTES.vacunas(petId)} />}
-              value="vacunas"
+              render={<Link href={ROUTES.historial(petId)} />}
+              value="historial"
             >
-              Vacunas
+              Historial Previo
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="libreta">Contenido de la libreta sanitaria</TabsContent>
-          <TabsContent value="vacunas">Contenido de vacunas</TabsContent>
+          <TabsContent value="historial">Contenido de historial previo</TabsContent>
         </Tabs>
       </CardContent>
     </Card>
