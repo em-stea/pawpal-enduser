@@ -64,7 +64,7 @@ export const HealthCard = ({petId}: {petId: Pet["id"]}) => {
         </Tabs>
       </CardContent>
 
-      {value === "libreta" ? (
+      {value === "libreta" && (
         <CardFooter>
           <Button asChild className="gap-2.5" size="fullWidth" variant="ghost">
             <Link href={ROUTES.historial(petId)} scroll={false}>
@@ -73,7 +73,7 @@ export const HealthCard = ({petId}: {petId: Pet["id"]}) => {
             </Link>
           </Button>
         </CardFooter>
-      ) : null}
+      )}
     </Card>
   );
 };
