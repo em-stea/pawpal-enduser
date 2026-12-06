@@ -6,10 +6,17 @@ import {usePathname} from "next/navigation";
 
 import {Badge} from "@/shared/components/badge/badge";
 import {Button} from "@/shared/components/button/button";
-import {Card, CardContent, CardFooter, CardHeader, CardTitle} from "@/shared/components/card/card";
-import {Tabs, TabsContent, TabsList, TabsTrigger} from "@/shared/components/tabs/tabs";
+import {Card, CardContent, CardFooter, CardHeader} from "@/shared/components/card/card";
+import {
+  Tabs,
+  TabsContent,
+  TabsIndicator,
+  TabsList,
+  TabsTrigger,
+} from "@/shared/components/tabs/tabs";
 import {ROUTES} from "@/shared/lib/route";
 import {Pet} from "@/shared/types/pet.types";
+import {Heading} from "@/shared/components/heading/heading";
 
 import {CURRENT_CYCLE_RECORDS, PREVIOUS_HISTORY_RECORDS} from "../../data/health-records.data";
 
@@ -21,33 +28,32 @@ export const HealthCard = ({petId}: {petId: Pet["id"]}) => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <Card variant="treatmentCard">
+    <Card className="mt-6 border border-tertiary-800 p-4">
       <CardHeader>
         <div className="flex items-center gap-2">
-          <CardTitle>Libreta Sanitaria & Vacunas</CardTitle>
+          <Heading variant="subtitle.3">Libreta Sanitaria & Vacunas</Heading>
+          <Badge color="secondaryMuted">Plan al día</Badge>
         </div>
-        <Badge color="secondaryMuted">Plan al día</Badge>
       </CardHeader>
 
       <CardContent className="mt-4 mb-4 flex flex-col gap-4 px-0">
         <Tabs value={value}>
-          <TabsList>
+          <TabsList variant="line">
             <TabsTrigger
-              className="data-active:text-secondary-500"
               nativeButton={false}
               render={<Link href={ROUTES.libreta(petId)} scroll={false} />}
               value="libreta"
             >
-              Ciclo {currentYear} (Vigente)
+              Ciclo {currentYear}
             </TabsTrigger>
             <TabsTrigger
-              className="data-active:text-secondary-500"
               nativeButton={false}
               render={<Link href={ROUTES.historial(petId)} scroll={false} />}
               value="historial"
             >
               Historial Previo
             </TabsTrigger>
+            <TabsIndicator />
           </TabsList>
 
           <TabsContent className="flex flex-col gap-2.5 py-4" value="libreta">
