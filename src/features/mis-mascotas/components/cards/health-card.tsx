@@ -4,9 +4,9 @@ import {History} from "lucide-react";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
 
-import {Badge} from "@/shared/components/badge/badge";
 import {Button} from "@/shared/components/button/button";
 import {Card, CardContent, CardFooter, CardHeader} from "@/shared/components/card/card";
+import {Heading} from "@/shared/components/heading/heading";
 import {
   Tabs,
   TabsContent,
@@ -16,7 +16,6 @@ import {
 } from "@/shared/components/tabs/tabs";
 import {ROUTES} from "@/shared/lib/route";
 import {Pet} from "@/shared/types/pet.types";
-import {Heading} from "@/shared/components/heading/heading";
 
 import {CURRENT_CYCLE_RECORDS, PREVIOUS_HISTORY_RECORDS} from "../../data/health-records.data";
 
