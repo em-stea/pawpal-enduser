@@ -71,11 +71,11 @@ export const HealthCard = ({petId}: {petId: Pet["id"]}) => {
       </CardContent>
 
       {value === "libreta" && (
-        <CardFooter>
+        <CardFooter className="px-0">
           <Button asChild className="gap-2.5" size="fullWidth" variant="ghost">
             <Link href={ROUTES.historial(petId)} scroll={false}>
-              <History className="size-4" />
-              Ver historial completo y vacunas previas
+              <History className="size-5" />
+              Ver historial completo
             </Link>
           </Button>
         </CardFooter>
