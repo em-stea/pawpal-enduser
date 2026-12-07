@@ -30,13 +30,12 @@ export const HealthCard = ({petId}: {petId: Pet["id"]}) => {
   return (
     <Card className="mt-6 border border-tertiary-800 p-4">
       <CardHeader>
-        <div className="flex items-center gap-2">
-          <Heading variant="subtitle.3">Libreta Sanitaria & Vacunas</Heading>
-          <Badge color="secondaryMuted">Plan al día</Badge>
-        </div>
+        <Heading className="pt-4 pb-2 text-center" variant="subtitle.3">
+          Libreta Sanitaria & Vacunas
+        </Heading>
       </CardHeader>
 
-      <CardContent className="mt-4 mb-4 flex flex-col gap-4 px-0">
+      <CardContent className="mb-4 flex flex-col gap-4 px-0">
         <Tabs value={value}>
           <TabsList variant="line">
             <TabsTrigger
