@@ -17,7 +17,7 @@ import {
 import {ROUTES} from "@/shared/lib/route";
 import {Pet} from "@/shared/types/pet.types";
 
-import {CURRENT_CYCLE_RECORDS, PREVIOUS_HISTORY_RECORDS} from "../../data/health-records.data";
+import {getHealthRecordsByPetId} from "../../data/health-records.data";
 
 import {HealthRecordItem} from "./health-record-item";
 
@@ -25,6 +25,7 @@ export const HealthCard = ({petId}: {petId: Pet["id"]}) => {
   const pathname = usePathname();
   const value = pathname.endsWith("/historial") ? "historial" : "libreta";
   const currentYear = new Date().getFullYear();
+  const {currentCycle, previousHistory} = getHealthRecordsByPetId(petId);
 
   return (
     <Card className="mt-6 border border-tertiary-800 p-4">
@@ -55,13 +56,13 @@ export const HealthCard = ({petId}: {petId: Pet["id"]}) => {
           </TabsList>
 
           <TabsContent className="flex flex-col gap-2.5 py-4" value="libreta">
-            {CURRENT_CYCLE_RECORDS.map((record) => (
+            {currentCycle.map((record) => (
               <HealthRecordItem key={record.id} record={record} />
             ))}
           </TabsContent>
 
           <TabsContent className="flex flex-col gap-2.5 py-4" value="historial">
-            {PREVIOUS_HISTORY_RECORDS.map((record) => (
+            {previousHistory.map((record) => (
               <HealthRecordItem key={record.id} record={record} />
             ))}
           </TabsContent>

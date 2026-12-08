@@ -6,6 +6,7 @@ import {Container} from "@/shared/components/container/container";
 import {ROUTES} from "@/shared/lib/route";
 import {Pet} from "@/shared/types/pet.types";
 
+import {DocumentsCard} from "../cards/documents-card";
 import {HealthCard} from "../cards/health-card";
 import {MyPetsCarousel} from "../carousel/my-pets.carousel";
 import {PetDetail} from "../pet-detail/pet-detail";
@@ -31,6 +32,7 @@ export const PetsSection = ({pets}: {pets: Pet[]}) => {
         <Container>
           <PetDetail pet={selectedPet} />
           <HealthCard petId={selectedPet.id} />
+          <DocumentsCard />
         </Container>
       )}
     </section>
