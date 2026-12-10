@@ -32,7 +32,7 @@ export const PetsSection = ({pets}: {pets: Pet[]}) => {
         <Container>
           <PetDetail pet={selectedPet} />
           <HealthCard petId={selectedPet.id} />
-          <DocumentsCard />
+          <DocumentsCard petId={selectedPet.id} />
         </Container>
       )}
     </section>

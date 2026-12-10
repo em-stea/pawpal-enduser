@@ -55,6 +55,11 @@ export const buttonVariants = cva(commonClassnames, {
       isHighlight: true,
       className: "bg-tertiary-800",
     },
+    {
+      variant: "ghost",
+      isHighlight: true,
+      className: "gap-2.5 text-primary-300",
+    },
   ],
   defaultVariants: {
     variant: "primary",
