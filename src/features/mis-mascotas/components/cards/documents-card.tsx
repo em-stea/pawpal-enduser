@@ -1,11 +1,13 @@
 "use client";
 
 import {CloudUpload} from "lucide-react";
+import Link from "next/link";
 
 import {Button} from "@/shared/components/button/button";
 import {Card, CardContent, CardFooter, CardHeader} from "@/shared/components/card/card";
 import {Heading} from "@/shared/components/heading/heading";
 import {Text} from "@/shared/components/text/text";
+import {ROUTES} from "@/shared/lib/route";
 import {Pet} from "@/shared/types/pet.types";
 
 import {getDocumentsByPetId} from "../../data/documents.data";
@@ -37,9 +39,11 @@ export const DocumentsCard = ({petId}: {petId: Pet["id"]}) => {
       </CardContent>
 
       <CardFooter className="px-0">
-        <Button isHighlight size="fullWidth" variant="ghost">
-          <CloudUpload className="size-5" />
-          Subir nuevo estudio o certificado
+        <Button asChild isHighlight size="fullWidth" variant="ghost">
+          <Link href={ROUTES.uploadDocument(petId)} scroll={false}>
+            <CloudUpload className="size-5" />
+            Subir nuevo estudio o certificado
+          </Link>
         </Button>
       </CardFooter>
     </Card>

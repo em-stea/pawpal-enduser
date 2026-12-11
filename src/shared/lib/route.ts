@@ -5,6 +5,7 @@ export const ROUTES = {
   misMascotas: "/mis-mascotas",
   libreta: (petId: number | string) => `/mis-mascotas/${String(petId)}`,
   historial: (petId: number | string) => `/mis-mascotas/${String(petId)}/historial`,
+  uploadDocument: (petId: number | string) => `/mis-mascotas/${String(petId)}/upload`,
 
   turnos: "/turnos",
   clinicas: "/clinicas",

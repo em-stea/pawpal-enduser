@@ -7,9 +7,11 @@ import {PETS_DATA} from "@/shared/data/pets.data";
 
 export default async function MisMascotasPetLayout({
   children,
+  dialog,
   params,
 }: {
   children: React.ReactNode;
+  dialog: React.ReactNode;
   params: Promise<{petId: string}>;
 }) {
   const {petId} = await params;
@@ -27,6 +29,7 @@ export default async function MisMascotasPetLayout({
 
       <PetsSection pets={PETS_DATA} />
       {children}
+      {dialog}
     </>
   );
 }
