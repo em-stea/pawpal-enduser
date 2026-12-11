@@ -3,6 +3,7 @@
 import {CloudUpload} from "lucide-react";
 
 import {Button} from "@/shared/components/button/button";
+import {DatePickerField} from "@/shared/components/form/date-picker-field.form";
 import {FileField} from "@/shared/components/form/file-field.form";
 import {Form} from "@/shared/components/form/form";
 import {InputField} from "@/shared/components/form/input-field.form";
@@ -26,7 +27,12 @@ export const UploadDocumentForm = ({petId}: {petId: number}) => {
         placeholder="Seleccioná el tipo"
       />
 
-      <InputField label="Fecha del estudio" name="studyDate" type="date" />
+      <DatePickerField
+        disableFuture
+        label="Fecha del estudio"
+        name="studyDate"
+        placeholder="DD/MM/AAAA"
+      />
 
       <InputField label="Origen" name="source" placeholder="Clínica, laboratorio o profesional" />
 

@@ -1,7 +1,6 @@
 import {notFound} from "next/navigation";
 
-import {UploadDocumentPageContent} from "@/features/mis-mascotas/components/upload-document/upload-document-page-content";
-import {Container} from "@/shared/components/container/container";
+import {UploadDocumentDialog} from "@/features/mis-mascotas/components/upload-document/upload-document-dialog";
 import {PETS_DATA} from "@/shared/data/pets.data";
 
 export default async function UploadDocumentPage({params}: {params: Promise<{petId: string}>}) {
@@ -12,9 +11,5 @@ export default async function UploadDocumentPage({params}: {params: Promise<{pet
     notFound();
   }
 
-  return (
-    <Container>
-      <UploadDocumentPageContent petId={pet.id} />
-    </Container>
-  );
+  return <UploadDocumentDialog petId={pet.id} />;
 }
