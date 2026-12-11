@@ -22,10 +22,8 @@ export const DocumentsCard = ({petId}: {petId: Pet["id"]}) => {
   return (
     <Card className="mt-6 border border-tertiary-800 p-4">
       <CardHeader className="flex flex-row items-center justify-between gap-3 px-0 pt-2 pb-4">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <Heading variant="subtitle.3">Documentos y Estudios</Heading>
-        </div>
-        <Text className="shrink-0 text-tertiary-500" variant="caption.1">
+        <Heading variant="subtitle.3">Documentos y Estudios</Heading>
+        <Text className="text-tertiary-500" variant="caption.1">
           {filesLabel}
         </Text>
       </CardHeader>
@@ -39,7 +37,7 @@ export const DocumentsCard = ({petId}: {petId: Pet["id"]}) => {
       </CardContent>
 
       <CardFooter className="px-0">
-        <Button isHighlight size="fullWidth" type="button" variant="ghost">
+        <Button isHighlight size="fullWidth" variant="ghost">
           <CloudUpload className="size-5" />
           Subir nuevo estudio o certificado
         </Button>
