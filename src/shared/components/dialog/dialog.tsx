@@ -85,7 +85,7 @@ function DialogContent({
             render={
               <Button
                 aria-label="Cerrar"
-                className="absolute top-4 right-4 size-9 bg-tertiary-850 text-primary-300"
+                className="absolute top-4 right-4 size-auto min-h-9 min-w-9 bg-tertiary-850 p-2 text-primary-300"
                 size="sm"
                 variant="icon"
               />

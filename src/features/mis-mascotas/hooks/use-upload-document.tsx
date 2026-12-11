@@ -12,6 +12,10 @@ import {UploadDocumentFormValues, uploadDocumentSchema} from "../schemas/upload-
 export const useUploadDocument = ({petId}: {petId: number}) => {
   const router = useRouter();
 
+  const handleClose = () => {
+    router.replace(ROUTES.libreta(petId));
+  };
+
   const form = useForm<UploadDocumentFormValues>({
     resolver: standardSchemaResolver(uploadDocumentSchema),
     defaultValues: {
@@ -31,7 +35,7 @@ export const useUploadDocument = ({petId}: {petId: number}) => {
         title: "El documento se subió correctamente.",
       });
       form.reset();
-      router.push(ROUTES.libreta(petId));
+      handleClose();
     },
     onError: ({error}) => {
       toast.add({
@@ -44,10 +48,6 @@ export const useUploadDocument = ({petId}: {petId: number}) => {
   async function onSubmit(data: UploadDocumentFormValues) {
     await executeAsync(data);
   }
-
-  const handleClose = () => {
-    router.push(ROUTES.libreta(petId));
-  };
 
   return {
     form,
