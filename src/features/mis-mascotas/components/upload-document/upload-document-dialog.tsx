@@ -2,6 +2,7 @@
 
 import {
   Dialog,
+  DialogBody,
   DialogContent,
   DialogDescription,
   DialogHeader,
@@ -14,8 +15,8 @@ import {UploadDocumentForm} from "./upload-document-form";
 export const UploadDocumentDialog = ({petId}: {petId: number}) => {
   return (
     <Dialog>
-      <DialogContent className="flex max-h-[90dvh] flex-col overflow-hidden">
-        <DialogHeader className="pr-10">
+      <DialogContent variant="scrollable">
+        <DialogHeader>
           <DialogTitle className={headingVariants({variant: "subtitle.3"})}>
             Subir estudio o certificado
           </DialogTitle>
@@ -24,9 +25,9 @@ export const UploadDocumentDialog = ({petId}: {petId: number}) => {
           </DialogDescription>
         </DialogHeader>
 
-        <div className="overflow-y-auto">
+        <DialogBody>
           <UploadDocumentForm petId={petId} />
-        </div>
+        </DialogBody>
       </DialogContent>
     </Dialog>
   );
