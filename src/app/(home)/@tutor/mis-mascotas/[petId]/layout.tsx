@@ -1,3 +1,4 @@
+import {Suspense} from "react";
 import {notFound} from "next/navigation";
 
 import {HeaderSection} from "@/features/mis-mascotas/components/header-section/header-section";
@@ -5,7 +6,22 @@ import {PetsSection} from "@/features/mis-mascotas/components/pets-section/pets-
 import {Container} from "@/shared/components/container/container";
 import {PETS_DATA} from "@/shared/data/pets.data";
 
-export default async function MisMascotasPetLayout({
+export function generateStaticParams() {
+  return PETS_DATA.map((pet) => ({petId: String(pet.id)}));
+}
+
+async function EnsurePetExists({params}: {params: Promise<{petId: string}>}) {
+  const {petId} = await params;
+  const pet = PETS_DATA.find((item) => item.id === Number(petId));
+
+  if (!pet) {
+    notFound();
+  }
+
+  return null;
+}
+
+export default function MisMascotasPetLayout({
   children,
   dialog,
   params,
@@ -14,20 +30,19 @@ export default async function MisMascotasPetLayout({
   dialog: React.ReactNode;
   params: Promise<{petId: string}>;
 }) {
-  const {petId} = await params;
-  const pet = PETS_DATA.find((item) => item.id === Number(petId));
-
-  if (!pet) {
-    notFound();
-  }
-
   return (
     <>
+      <Suspense fallback={null}>
+        <EnsurePetExists params={params} />
+      </Suspense>
+
       <Container>
         <HeaderSection />
       </Container>
 
-      <PetsSection pets={PETS_DATA} />
+      <Suspense fallback={null}>
+        <PetsSection pets={PETS_DATA} />
+      </Suspense>
       {children}
       {dialog}
     </>
