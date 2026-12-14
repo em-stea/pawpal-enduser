@@ -31,12 +31,15 @@ function useDialog() {
   return React.use(DialogContext);
 }
 
-function Dialog({open = true, onOpenChange, ...props}: DialogPrimitive.Root.Props) {
+function Dialog({
+  open = true,
+  onOpenChange,
+  navigateOnClose = true,
+  ...props
+}: DialogPrimitive.Root.Props & {
+  navigateOnClose?: boolean;
+}) {
   const router = useRouter();
-
-  const handleClose = () => {
-    router.back();
-  };
 
   return (
     <DialogPrimitive.Root
@@ -45,8 +48,8 @@ function Dialog({open = true, onOpenChange, ...props}: DialogPrimitive.Root.Prop
       onOpenChange={(nextOpen, eventDetails) => {
         onOpenChange?.(nextOpen, eventDetails);
 
-        if (!nextOpen) {
-          handleClose();
+        if (!nextOpen && navigateOnClose) {
+          router.back();
         }
       }}
       {...props}

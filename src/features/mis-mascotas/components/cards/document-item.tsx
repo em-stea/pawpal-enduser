@@ -1,13 +1,16 @@
 import {Download, Eye, FileText} from "lucide-react";
+import Link from "next/link";
 
 import {Button} from "@/shared/components/button/button";
 import {Heading} from "@/shared/components/heading/heading";
 import {Text} from "@/shared/components/text/text";
+import {ROUTES} from "@/shared/lib/route";
+import {Pet} from "@/shared/types/pet.types";
 
 import {PetDocument} from "../../data/documents.data";
 
-export const DocumentItem = ({document}: {document: PetDocument}) => {
-  const {title, date, size, source} = document;
+export const DocumentItem = ({document, petId}: {document: PetDocument; petId: Pet["id"]}) => {
+  const {id, title, date, size, source} = document;
 
   return (
     <div className="flex items-center gap-3 rounded-lg bg-tertiary-900 p-3.5">
@@ -33,13 +36,16 @@ export const DocumentItem = ({document}: {document: PetDocument}) => {
         >
           <Download className="size-4.5" />
         </Button>
+
         <Button
-          aria-label={`Ver ${title}`}
+          asChild
           className="size-9 bg-tertiary-850 text-primary-300"
           size="sm"
           variant="icon"
         >
-          <Eye className="size-4.5" />
+          <Link aria-label={`Ver ${title}`} href={ROUTES.viewDocument(petId, id)}>
+            <Eye className="size-4.5" />
+          </Link>
         </Button>
       </div>
     </div>

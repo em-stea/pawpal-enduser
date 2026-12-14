@@ -34,7 +34,9 @@ export const DocumentsCard = ({petId}: {petId: Pet["id"]}) => {
         {isEmpty ? (
           <DocumentsEmptyState />
         ) : (
-          documents.map((document) => <DocumentItem key={document.id} document={document} />)
+          documents.map((document) => (
+            <DocumentItem key={document.id} document={document} petId={petId} />
+          ))
         )}
       </CardContent>
 
