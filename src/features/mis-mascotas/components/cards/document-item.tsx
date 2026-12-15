@@ -1,3 +1,5 @@
+"use client";
+
 import {Download, Eye, FileText} from "lucide-react";
 import Link from "next/link";
 
@@ -8,6 +10,7 @@ import {ROUTES} from "@/shared/lib/route";
 import {Pet} from "@/shared/types/pet.types";
 
 import {PetDocument} from "../../data/documents.data";
+import {getDocument} from "../../services/get-document";
 
 export const DocumentItem = ({document, petId}: {document: PetDocument; petId: Pet["id"]}) => {
   const {id, title, date, size, source} = document;
@@ -33,6 +36,7 @@ export const DocumentItem = ({document, petId}: {document: PetDocument; petId: P
           className="size-9 bg-tertiary-850 text-primary-300"
           size="sm"
           variant="icon"
+          onClick={() => void getDocument(document)}
         >
           <Download className="size-4.5" />
         </Button>
