@@ -4,10 +4,9 @@ import {Heading} from "@/shared/components/heading/heading";
 import {PetPrint} from "@/shared/components/icons/other/pet-print";
 import {Text} from "@/shared/components/text/text";
 import {cn} from "@/shared/lib/tw-merge/utils";
+import {Pet} from "@/shared/types/pet.types";
 
 import {PetCard} from "../card/pet.card";
-
-import {Pet} from "@/shared/types/pet.types";
 
 interface PetsCarouselProps {
   pets: Pet[];
@@ -18,7 +17,6 @@ export const PetsCarousel = ({pets}: PetsCarouselProps) => {
     <>
       <Container className="flex flex-row items-center justify-between pt-4">
         <div className="flex flex-row items-center gap-3.5">
-          <PetPrint className="h-6 w-auto text-secondary-500" />
           <Heading variant="subtitle.3">Mis Mascotas</Heading>
         </div>
         <Text className="text-tertiary-400" variant="body.1.bold">
