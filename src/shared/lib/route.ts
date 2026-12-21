@@ -8,6 +8,7 @@ export const ROUTES = {
   uploadDocument: (petId: number | string) => `/mis-mascotas/${String(petId)}/upload`,
   viewDocument: (petId: number | string, documentId: string) =>
     `/mis-mascotas/${String(petId)}/documentos/${documentId}`,
+  nuevaMascota: "/mis-mascotas/nueva",
 
   turnos: "/turnos",
   clinicas: "/clinicas",

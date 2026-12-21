@@ -1,10 +1,12 @@
 "use client";
 
 import {Plus} from "lucide-react";
+import Link from "next/link";
 
 import {Button} from "@/shared/components/button/button";
 import {Heading} from "@/shared/components/heading/heading";
 import {Text} from "@/shared/components/text/text";
+import {ROUTES} from "@/shared/lib/route";
 
 export const HeaderSection = () => {
   return (
@@ -14,8 +16,10 @@ export const HeaderSection = () => {
         <Text className="text-tertiary-400">2 perfiles vinculados</Text>
       </div>
 
-      <Button className="gap-1" variant="primary">
-        <Plus size={17} strokeWidth={3} /> Nueva
+      <Button asChild className="gap-1" variant="primary">
+        <Link href={ROUTES.nuevaMascota}>
+          <Plus size={17} strokeWidth={3} /> Nueva
+        </Link>
       </Button>
     </div>
   );
