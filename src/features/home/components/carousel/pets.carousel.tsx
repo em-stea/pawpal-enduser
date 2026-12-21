@@ -1,7 +1,6 @@
 import {Carousel, CarouselContent, CarouselItem} from "@/shared/components/carousel/carousel";
 import {Container} from "@/shared/components/container/container";
 import {Heading} from "@/shared/components/heading/heading";
-import {PetPrint} from "@/shared/components/icons/other/pet-print";
 import {Text} from "@/shared/components/text/text";
 import {cn} from "@/shared/lib/tw-merge/utils";
 import {Pet} from "@/shared/types/pet.types";
