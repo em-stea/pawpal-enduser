@@ -3,6 +3,7 @@ import {OnCallServiceCard} from "@/features/home/components/card/on-call-service
 import {PetsCarousel} from "@/features/home/components/carousel/pets.carousel";
 import {QuickActionModule} from "@/features/home/components/quick-action-module/quick-action-module";
 import {SHORTCUT_TUTOR_DATA} from "@/features/home/data/shortcut-card-tutor.data";
+import {HeaderSection} from "@/features/mis-mascotas/components/header-section/header-section";
 import {Container} from "@/shared/components/container/container";
 import {Heading} from "@/shared/components/heading/heading";
 import {Text} from "@/shared/components/text/text";
@@ -22,10 +23,7 @@ const MOCK_NEAREST_CLINIC = {
 export default function TutorPage() {
   return (
     <div>
-      <Container>
-        <Heading variant="title.2">Hola, Juan.</Heading>
-        <Text className="pt-1 pb-3 text-tertiary-400">Tus mascotas y cuidados al día</Text>
-      </Container>
+      <HeaderSection subtitle="Tus mascotas y cuidados al día" title="Hola, Juan." />
 
       <PetsCarousel pets={PETS_DATA} />
 
