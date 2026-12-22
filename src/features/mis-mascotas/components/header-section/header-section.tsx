@@ -1,13 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import {Plus} from "lucide-react";
 
 import {Button} from "@/shared/components/button/button";
 import {Container} from "@/shared/components/container/container";
 import {Heading} from "@/shared/components/heading/heading";
 import {Text} from "@/shared/components/text/text";
-import {ROUTES} from "@/shared/lib/route";
 
 interface HeaderSectionProps {
   title: string;
